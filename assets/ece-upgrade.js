@@ -31,7 +31,7 @@ function render(){const q=questions[index];label.textContent='ÖRNEK '+(index+1)
 }
 render();
 const hero=$('.hero-actions');if(hero){const a=el('a','ece-jump','Matematik Keşif Stüdyosu ↗');a.href='#soru-studyo';hero.append(a)}
-const nav=$('#navLinks'),menu=$('#menuBtn'),primary=new Set(['#programlar','#pdf-kutuphanesi','#matematik-lab','#iletisim','#kamplar']);
+const nav=$('#navLinks'),menu=$('#menuBtn'),primary=new Set(['#programlar','#pdf-kutuphanesi','#matematik-lab','#iletisim','#kamplar','#ece-chronos']);
 if(nav&&menu&&typeof HTMLDialogElement!=='undefined'&&typeof HTMLDialogElement.prototype.showModal==='function'){
  const entries=new Map();$$('a[href^="#"]',nav).forEach(a=>{const id=a.getAttribute('href');if(id.length>1&&document.getElementById(id.slice(1))){entries.set(id,a.textContent.trim());if(!primary.has(id))a.classList.add('ece-secondary')}});
  $$('section[id]',main).forEach(s=>{const id='#'+s.id,h=$('h2,h1',s);if(h&&!entries.has(id))entries.set(id,h.textContent.trim())});
