@@ -1,0 +1,36 @@
+/* ECE VİP CHRONOS SIGNATURE GOLD — isolated countdown artwork */
+#sinav-takvimi .ece-chronos{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#233c4e 0%,#0c1a29 46%,#060d17 85%);border:1px solid #b99a5966;border-radius:12px;padding:clamp(18px,3vw,34px);color:#eed6a7;text-align:center;margin:0 0 22px;box-shadow:inset 0 0 60px #03091355}
+#ece-chronos *{box-sizing:border-box}
+#ece-chronos .ec-kicker{font:700 .67rem/1.4 var(--sans,system-ui);letter-spacing:.17em;color:#c6a875;margin:0}
+#ece-chronos #ece-chronos-title{font:400 clamp(2.5rem,6vw,4.6rem)/1.1 var(--serif,Georgia);letter-spacing:.12em;margin:12px 0 5px;color:#eed9b0;text-shadow:0 0 28px #d5af6033}
+#ece-chronos .ec-sub{font:italic 1rem/1.4 var(--serif,Georgia);color:#c9b69a;margin:0}
+#ece-chronos .ec-scene{position:relative;isolation:isolate;height:clamp(340px,46vw,500px);overflow:hidden}
+#ece-chronos .ec-scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#ece-chronos .ec-back{z-index:0}
+#ece-chronos .ec-front{z-index:3;pointer-events:none}
+#ece-chronos .ec-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(126px,24vw,184px);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 34% 20%,#304452,#0b1928 57%,#060e18);border:1.5px solid #e4c48c;box-shadow:0 0 0 5px #b99a5912,0 0 0 6px #b99a5955,0 0 40px #dfb96f29,inset 0 0 18px #0008;pointer-events:none;z-index:2}
+#ece-chronos .ec-core:before{content:"";position:absolute;inset:8px;border:1px solid #c8a25240;border-radius:50%}
+#ece-chronos .ec-core strong{font:600 clamp(1.38rem,3.1vw,2rem)/1.12 var(--serif,Georgia);letter-spacing:.01em;color:#f4ddb3;white-space:nowrap;text-shadow:0 2px 3px #000}
+#ece-chronos .ec-core i{height:1px;width:69%;background:linear-gradient(90deg,transparent,#d6b675,transparent);margin:10px 0}
+#ece-chronos .ec-core span{font:700 clamp(.52rem,1vw,.7rem)/1.55 var(--sans,system-ui);letter-spacing:.12em;color:#ead0a2}
+#ece-chronos .ec-core small{font:600 .45rem/1.3 var(--sans,system-ui);color:#bba57f;letter-spacing:.15em;margin-top:10px}
+#ece-chronos .ec-inscription{position:absolute;top:15px;color:#aa9675;font:9px/1.6 monospace;letter-spacing:.08em;pointer-events:none;z-index:4}
+#ece-chronos .ec-left{left:6px;text-align:left}
+#ece-chronos .ec-right{right:6px;text-align:right}
+#ece-chronos .ec-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;z-index:4}
+#ece-chronos .ec-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:18px 0 14px}
+#ece-chronos .ec-grid[hidden],#ece-chronos .ec-actions[hidden]{display:none!important}
+#ece-chronos button{font-family:var(--sans,system-ui);cursor:pointer;color:#ead1a1;background:linear-gradient(145deg,#1a2c3d,#0a1624);border:1px solid #b4935b77;border-radius:6px;min-width:0;touch-action:manipulation}
+#ece-chronos button:focus-visible{outline:2px solid #ffe6b0;outline-offset:3px}
+#ece-chronos .ec-grid button{padding:14px 6px;transition:transform .3s,border-color .3s,box-shadow .3s}
+#ece-chronos .ec-grid button[aria-pressed=true]{transform:translateY(-4px);border-color:#e7c58d;box-shadow:0 0 24px #d4ac5633}
+#ece-chronos .ec-grid b{font-size:.71rem;letter-spacing:.08em;display:block}
+#ece-chronos .ec-grid strong{font:400 clamp(2rem,4.2vw,3.3rem)/1.2 var(--serif,Georgia);display:block;margin:7px 0;color:#eed3a1;font-variant-numeric:tabular-nums}
+#ece-chronos .ec-grid small{font-size:.62rem;letter-spacing:.07em;color:#becad3;display:block;line-height:1.45}
+#ece-chronos .ec-grid .ec-date{font-size:.69rem;letter-spacing:0;margin-top:6px}
+#ece-chronos .ec-actions button{min-height:44px;padding:9px 13px;font-size:.75rem;font-weight:700}
+#ece-chronos .ec-actions button[aria-pressed=true]{background:#d4b577;color:#10263a;border-color:#f0d6a0}
+#ece-chronos .ec-foot{font:italic .95rem/1.5 var(--serif,Georgia);color:#c9b69a;margin:14px 0 0}
+@media(max-width:600px){#ece-chronos .ec-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#ece-chronos .ec-scene{height:330px}#ece-chronos .ec-core{width:126px}#ece-chronos .ec-core i{margin:7px 0}#ece-chronos .ec-core small{margin-top:7px}#ece-chronos .ec-inscription{font-size:7px}#ece-chronos .ec-actions button{font-size:.7rem;padding:8px 10px}}
+@media(max-width:350px){#ece-chronos .ec-scene{height:295px}#ece-chronos .ec-core{width:112px}#ece-chronos .ec-core strong{font-size:1.23rem}#ece-chronos .ec-inscription{display:none}}
+@media(prefers-reduced-motion:reduce){#ece-chronos *,#ece-chronos *:before,#ece-chronos *:after{transition:none!important;animation:none!important}}
