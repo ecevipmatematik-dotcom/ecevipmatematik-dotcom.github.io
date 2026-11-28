@@ -67,3 +67,9 @@
 #ece-chronos .ec-exam-tip{margin:0;padding:0 8px 8px;font-size:.67rem;color:#becad3}
 #ece-chronos .ec-exam-tip summary{cursor:pointer;color:#becad3;padding:4px 0}
 #ece-chronos .ec-exam-tip p{margin:5px 0 0;font-size:.68rem;line-height:1.5;color:#d8c6a3}
+
+/* CHRONOS campaign statement */
+#ece-chronos .ec-manifesto{margin:clamp(16px,2.5vw,26px) auto 0;max-width:760px;padding:0 4px;color:#f5ead6;font:500 clamp(1.15rem,2.6vw,1.9rem)/1.35 var(--serif,Georgia);letter-spacing:-.015em;text-wrap:balance;text-align:center}
+#ece-chronos .ec-manifesto span,#ece-chronos .ec-manifesto strong{display:block}
+#ece-chronos .ec-manifesto strong{font-weight:650;color:#e9c986;margin-top:5px;text-shadow:0 0 22px #d5af6026}
+@media(max-width:600px){#ece-chronos .ec-manifesto{font-size:clamp(1.04rem,4.4vw,1.4rem);line-height:1.4}}
