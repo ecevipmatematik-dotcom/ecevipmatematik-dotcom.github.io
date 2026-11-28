@@ -4,7 +4,7 @@
 const root=document.getElementById('ece-chronos');if(!root)return;
 const section=root.closest('#sinav-takvimi'),scene=root.querySelector('.ec-scene'),back=root.querySelector('.ec-back'),front=root.querySelector('.ec-front'),core=root.querySelector('.ec-core');
 const bc=back.getContext('2d'),fc=front.getContext('2d');if(!bc||!fc)return;
-const source=Array.from(section.querySelectorAll('.exam-grid .count-value[data-date]')),buttons=Array.from(root.querySelectorAll('[data-ec-index]')),grid=root.querySelector('.ec-grid'),actions=root.querySelector('.ec-actions');
+const source=Array.from(section.querySelectorAll('.exam-grid .count-value[data-date]')),buttons=Array.from(root.querySelectorAll('[data-ec-index]')),grid=root.querySelector('.ec-grid');
 if(source.length!==4||buttons.length!==4)return;
 const names=['LGS','TYT','MEB-AGS','KPSS'],dates=source.map(x=>x.dataset.date),days=[0,0,0,0],tau=Math.PI*2;
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -56,18 +56,18 @@ function schedule(){if(!frameId&&visible&&!paused&&!document.hidden)frameId=requ
 function stop(){if(frameId){cancelAnimationFrame(frameId);frameId=0}last=0}
 function frame(now){frameId=0;const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(visible&&!paused&&!document.hidden){speed+=((fast?2.8:1)-speed)*.05;t+=dt*speed;ax+=(tx-ax)*.055;ay+=(ty-ay)*.055;spread+=((opened?1:0)-spread)*.055;draw();schedule()}}
 tick();resize();
-grid.hidden=false;actions.hidden=false;
+grid.hidden=false;
 if('ResizeObserver'in window)new ResizeObserver(resize).observe(scene);else window.addEventListener('resize',resize);
 if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible){last=0;draw();schedule()}else stop()},{rootMargin:'0px'}).observe(root);else{visible=true;schedule()}
 const refresh=()=>{tick();if(visible||paused)draw()};
 setInterval(refresh,60000);window.addEventListener('focus',refresh);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else{refresh();schedule()}});
 buttons.forEach((b,i)=>b.addEventListener('click',()=>{selected=selected===i?-1:i;buttons.forEach((x,j)=>x.setAttribute('aria-pressed',String(j===selected)));draw()}));
-const open=actions.querySelector('[data-ec-action="open"]'),faster=actions.querySelector('[data-ec-action="speed"]'),pause=actions.querySelector('[data-ec-action="pause"]');
-open.addEventListener('click',()=>{opened=!opened;open.setAttribute('aria-pressed',String(opened));if(paused){spread=opened?1:0;draw()}});
-faster.addEventListener('click',()=>{fast=!fast;faster.setAttribute('aria-pressed',String(fast));faster.textContent=fast?'Normal hıza dön':'Dönüşü hızlandır'});
-function label(){pause.textContent=paused?'Hareketi başlat':'Hareketi durdur';pause.setAttribute('aria-pressed',String(paused))}
-label();pause.addEventListener('click',()=>{paused=!paused;label();if(paused)stop();else{last=0;schedule()}});
+// The medallion itself retains an accessible pause action without a visible control strip.
+core.setAttribute('role','button');core.setAttribute('tabindex','0');
+function label(){const text=paused?'CHRONOS animasyonunu başlat':'CHRONOS animasyonunu durdur';core.setAttribute('aria-label','ECE VİP MATEMATİK AKADEMİ — '+text);core.setAttribute('title',text);core.setAttribute('aria-pressed',String(paused))}
+function toggleMotion(){paused=!paused;label();if(paused)stop();else{last=0;schedule()}}
+label();core.addEventListener('click',toggleMotion);core.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleMotion()}});
 if(reduce.addEventListener)reduce.addEventListener('change',e=>{if(e.matches){paused=true;stop();label();draw()}});
 back.addEventListener('pointermove',e=>{if(paused||e.pointerType==='touch')return;const q=back.getBoundingClientRect();tx=(e.clientY-q.top)/h*.85-.4;ty=(e.clientX-q.left)/w*1.1-.55});
 back.addEventListener('pointerleave',()=>{tx=.19;ty=.12});

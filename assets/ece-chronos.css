@@ -34,3 +34,15 @@
 @media(max-width:600px){#ece-chronos .ec-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#ece-chronos .ec-scene{height:330px}#ece-chronos .ec-core{width:126px}#ece-chronos .ec-core i{margin:7px 0}#ece-chronos .ec-core small{margin-top:7px}#ece-chronos .ec-inscription{font-size:7px}#ece-chronos .ec-actions button{font-size:.7rem;padding:8px 10px}}
 @media(max-width:350px){#ece-chronos .ec-scene{height:295px}#ece-chronos .ec-core{width:112px}#ece-chronos .ec-core strong{font-size:1.23rem}#ece-chronos .ec-inscription{display:none}}
 @media(prefers-reduced-motion:reduce){#ece-chronos *,#ece-chronos *:before,#ece-chronos *:after{transition:none!important;animation:none!important}}
+
+/* Literary inscription in place of the old control strip. */
+#ece-chronos .ec-poem{position:relative;max-width:840px;margin:clamp(24px,4vw,44px) auto 0;padding:0 12px 8px;text-align:center}
+#ece-chronos .ec-poem-rule{display:flex;align-items:center;justify-content:center;gap:14px;color:#d4b577;font-size:13px;margin:0 auto 20px;max-width:250px}
+#ece-chronos .ec-poem-rule:before,#ece-chronos .ec-poem-rule:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#c9a76b)}
+#ece-chronos .ec-poem-rule:after{transform:rotate(180deg)}
+#ece-chronos .ec-poem blockquote{margin:0;padding:0;border:0;background:transparent}
+#ece-chronos .ec-poem blockquote p{margin:0;color:#f0ddba;font:400 italic clamp(1.08rem,2.25vw,1.6rem)/1.75 var(--serif,Georgia);letter-spacing:0;overflow-wrap:break-word;text-wrap:pretty}
+#ece-chronos .ec-poem figcaption{margin:18px 0 0;color:#d4b577;font:700 .75rem/1.5 var(--sans,system-ui);letter-spacing:.18em;text-transform:uppercase}
+#ece-chronos .ec-core[role=button]{pointer-events:auto;cursor:pointer;touch-action:manipulation}
+#ece-chronos .ec-core[role=button]:focus-visible{outline:2px solid #ffe6b0;outline-offset:6px}
+@media(max-width:600px){#ece-chronos .ec-poem{padding-inline:2px}#ece-chronos .ec-poem blockquote p{font-size:1.07rem;line-height:1.8}#ece-chronos .ec-poem figcaption{font-size:.67rem}}
