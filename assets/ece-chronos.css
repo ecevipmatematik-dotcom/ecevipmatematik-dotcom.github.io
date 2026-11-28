@@ -25,7 +25,7 @@
 #ece-chronos .ec-grid button{padding:14px 6px;transition:transform .3s,border-color .3s,box-shadow .3s}
 #ece-chronos .ec-grid button[aria-pressed=true]{transform:translateY(-4px);border-color:#e7c58d;box-shadow:0 0 24px #d4ac5633}
 #ece-chronos .ec-grid b{font-size:.71rem;letter-spacing:.08em;display:block}
-#ece-chronos .ec-grid strong{font:400 clamp(2rem,4.2vw,3.3rem)/1.2 var(--serif,Georgia);display:block;margin:7px 0;color:#eed3a1;font-variant-numeric:tabular-nums}
+#ece-chronos .ec-grid button>strong{font:400 clamp(2rem,4.2vw,3.3rem)/1.2 var(--serif,Georgia);display:block;margin:7px 0;color:#eed3a1;font-variant-numeric:tabular-nums}
 #ece-chronos .ec-grid small{font-size:.62rem;letter-spacing:.07em;color:#becad3;display:block;line-height:1.45}
 #ece-chronos .ec-grid .ec-date{font-size:.69rem;letter-spacing:0;margin-top:6px}
 #ece-chronos .ec-actions button{min-height:44px;padding:9px 13px;font-size:.75rem;font-weight:700}
@@ -89,7 +89,7 @@
 #ece-chronos .ec-inscription{top:8px}
 #ece-chronos .ec-grid{gap:8px}
 #ece-chronos .ec-grid button{padding:9px 6px}
-#ece-chronos .ec-grid strong{font-size:clamp(1.9rem,3.6vw,2.8rem);margin:4px 0}
+#ece-chronos .ec-grid button>strong{font-size:clamp(1.9rem,3.6vw,2.8rem);margin:4px 0}
 #ece-chronos .ec-live-clock{margin:8px auto 5px;gap:clamp(4px,.8vw,8px)}
 #ece-chronos .ec-grid .ec-date{margin-top:4px}
 #ece-chronos .ec-official{padding:6px 5px}
@@ -108,3 +108,10 @@
  #ece-chronos .ec-inscription{font-size:7px}
 }
 @media(max-width:350px){#ece-chronos .ec-scene{height:260px}#ece-chronos .ec-core{width:106px}#ece-chronos .ec-core strong{font-size:1.12rem}}
+
+/* Preparation slogans: independent of the large countdown numeral style. */
+#ece-chronos .ec-exam-tip{min-width:0;max-width:100%;white-space:normal}
+#ece-chronos .ec-exam-tip .ec-tip-slogan{margin:6px 0 3px;padding:0;min-width:0;max-width:100%;white-space:normal;text-align:center}
+#ece-chronos .ec-exam-tip .ec-tip-slogan strong{display:block;max-width:100%;margin:0;font:750 clamp(.69rem,1.15vw,.9rem)/1.55 var(--sans,system-ui);letter-spacing:0;color:#e9c986;white-space:normal;overflow-wrap:anywhere;word-break:normal;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#ece-chronos .ec-tip-slogan strong span{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:600px){#ece-chronos .ec-exam-tip{padding-inline:5px}#ece-chronos .ec-exam-tip .ec-tip-slogan strong{font-size:.72rem;line-height:1.55}}
