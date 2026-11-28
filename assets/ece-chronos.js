@@ -10,8 +10,31 @@ const names=['LGS','TYT','MEB-AGS','KPSS'],dates=source.map(x=>x.dataset.date),d
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 let w=1,h=1,t=0,last=0,spread=0,opened=false,fast=false,speed=1,paused=reduce.matches,visible=false,selected=-1,ax=.19,ay=.12,tx=.19,ty=.12,frameId=0;
 function tick(){
- const now=new Date(),today=Math.floor((now.getTime()+3*3600000)/86400000);
- dates.forEach((d,i)=>{const [y,m,day]=d.split('-').map(Number),remaining=Math.floor(Date.UTC(y,m-1,day)/86400000)-today;days[i]=remaining>=0?String(remaining):'—';buttons[i].querySelector('strong').textContent=days[i];buttons[i].querySelector('.ec-unit').textContent=remaining<0?'TARİHİ GEÇTİ':remaining===0?'SINAV GÜNÜ':'GÜN KALDI'});
+ const now=Date.now();
+ const pad=n=>String(n).padStart(2,'0');
+ dates.forEach((d,i)=>{
+  const target=Date.parse(d+'T00:00:00+03:00');
+  const diff=target-now;
+  const seconds=Math.max(0,Math.ceil(diff/1000));
+  const remaining=Math.floor(seconds/86400);
+  const h=pad(Math.floor(seconds/3600)%24),m=pad(Math.floor(seconds/60)%60),s=pad(seconds%60);
+  days[i]=String(remaining);
+  const card=source[i].closest('.exam-card');
+  const setText=(el,value)=>{if(el&&el.textContent!==value)el.textContent=value};
+  setText(buttons[i].querySelector('strong'),days[i]);
+  setText(source[i],days[i]);
+  const isPast=diff<=0, sameDay=new Date(now+3*3600000).toISOString().slice(0,10)===d;
+  setText(buttons[i].querySelector('.ec-unit'),isPast?(sameDay?'SINAV GÜNÜ':'TARİHİ GEÇTİ'):'GÜN KALDI');
+  const sourceUnit=source[i].nextElementSibling;
+  if(!sourceUnit.dataset.ecOriginal)sourceUnit.dataset.ecOriginal=sourceUnit.textContent;
+  setText(sourceUnit,isPast?(sameDay?'Sınav günü':'Sınav tarihi geçti'):sourceUnit.dataset.ecOriginal);
+  for(const parent of [buttons[i],card]){
+   if(!parent)continue;
+   const clock=parent.querySelector('.ec-live-clock');if(!clock)continue;
+   clock.hidden=isPast;
+   for(const [key,val] of [['h',h],['m',m],['s',s]])setText(clock.querySelector('[data-ec-time="'+key+'"]'),val);
+  }
+ });
 }
 function resize(){w=Math.max(1,scene.clientWidth);h=Math.max(1,scene.clientHeight);const d=Math.min(window.devicePixelRatio||1,w<600?1.5:2);for(const c of [back,front]){c.width=Math.round(w*d);c.height=Math.round(h*d);c.getContext('2d').setTransform(d,0,0,d,0,0)}draw()}
 function rot(p,x,y,z){let[a,b,c]=p;[b,c]=[b*Math.cos(x)-c*Math.sin(x),b*Math.sin(x)+c*Math.cos(x)];[a,c]=[a*Math.cos(y)+c*Math.sin(y),-a*Math.sin(y)+c*Math.cos(y)];return[a*Math.cos(z)-b*Math.sin(z),a*Math.sin(z)+b*Math.cos(z),c]}
@@ -60,7 +83,7 @@ grid.hidden=false;
 if('ResizeObserver'in window)new ResizeObserver(resize).observe(scene);else window.addEventListener('resize',resize);
 if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible){last=0;draw();schedule()}else stop()},{rootMargin:'0px'}).observe(root);else{visible=true;schedule()}
 const refresh=()=>{tick();if(visible||paused)draw()};
-setInterval(refresh,60000);window.addEventListener('focus',refresh);
+setInterval(()=>{tick();if(paused&&visible)draw()},1000);window.addEventListener('focus',refresh);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else{refresh();schedule()}});
 buttons.forEach((b,i)=>b.addEventListener('click',()=>{selected=selected===i?-1:i;buttons.forEach((x,j)=>x.setAttribute('aria-pressed',String(j===selected)));draw()}));
 // The medallion itself retains an accessible pause action without a visible control strip.
