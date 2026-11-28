@@ -26,9 +26,7 @@ function tick(){
   setText(button.querySelector('.ec-unit'),isPast?(sameDay?'SINAV GÜNÜ':'TARİHİ GEÇTİ'):'GÜN KALDI');
   const clock=button.querySelector('.ec-live-clock');
   if(clock){clock.hidden=isPast;for(const [key,val] of [['h',h],['m',m],['s',s]])setText(clock.querySelector('[data-ec-time="'+key+'"]'),val)}
-  const calendarDays=Math.ceil(diff/86400000);
-  const tip=isPast?(sameDay?'Sınav günü: Belgelerinizi kontrol edin, zamanı planlayın ve sakin kalın.':'Bu sınav tarihi geçti. Sonraki sınav takvimini resmî kaynaktan takip edin.'):calendarDays<=30?'Son 30 gün: deneme analizi, yanlış tekrarları ve süre yönetimine ağırlık verin.':calendarDays<=90?'Yaklaşan dönem: düzenli deneme yapın, eksik konuları küçük hedeflerle tamamlayın.':'Geniş hazırlık dönemi: temel konuları pekiştirin, haftalık soru hedefi belirleyin.';
-  setText(button.closest('.ec-exam-item')?.querySelector('.ec-exam-tip p'),tip);
+
  });
 }
 function resize(){if(!bc||!fc)return;w=Math.max(1,scene.clientWidth);h=Math.max(1,scene.clientHeight);const d=Math.min(window.devicePixelRatio||1,w<600?1.5:2);for(const c of [back,front]){c.width=Math.round(w*d);c.height=Math.round(h*d);c.getContext('2d').setTransform(d,0,0,d,0,0)}draw()}
