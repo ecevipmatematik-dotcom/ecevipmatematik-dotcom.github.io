@@ -3,10 +3,10 @@
 'use strict';
 const root=document.getElementById('ece-chronos');if(!root)return;
 const section=root.closest('#sinav-takvimi'),scene=root.querySelector('.ec-scene'),back=root.querySelector('.ec-back'),front=root.querySelector('.ec-front'),core=root.querySelector('.ec-core');
-const bc=back.getContext('2d'),fc=front.getContext('2d');if(!bc||!fc)return;
-const source=Array.from(section.querySelectorAll('.exam-grid .count-value[data-date]')),buttons=Array.from(root.querySelectorAll('[data-ec-index]')),grid=root.querySelector('.ec-grid');
-if(source.length!==4||buttons.length!==4)return;
-const names=['LGS','TYT','MEB-AGS','KPSS'],dates=source.map(x=>x.dataset.date),days=[0,0,0,0],tau=Math.PI*2;
+const bc=back.getContext('2d'),fc=front.getContext('2d');
+const buttons=Array.from(root.querySelectorAll('[data-ec-index][data-date]')),grid=root.querySelector('.ec-grid');
+if(buttons.length!==4)return;
+const names=['LGS','TYT','MEB-AGS','KPSS'],dates=buttons.map(x=>x.dataset.date),days=[0,0,0,0],tau=Math.PI*2;
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 let w=1,h=1,t=0,last=0,spread=0,opened=false,fast=false,speed=1,paused=reduce.matches,visible=false,selected=-1,ax=.19,ay=.12,tx=.19,ty=.12,frameId=0;
 function tick(){
@@ -19,24 +19,19 @@ function tick(){
   const remaining=Math.floor(seconds/86400);
   const h=pad(Math.floor(seconds/3600)%24),m=pad(Math.floor(seconds/60)%60),s=pad(seconds%60);
   days[i]=String(remaining);
-  const card=source[i].closest('.exam-card');
+  const button=buttons[i];
   const setText=(el,value)=>{if(el&&el.textContent!==value)el.textContent=value};
-  setText(buttons[i].querySelector('strong'),days[i]);
-  setText(source[i],days[i]);
-  const isPast=diff<=0, sameDay=new Date(now+3*3600000).toISOString().slice(0,10)===d;
-  setText(buttons[i].querySelector('.ec-unit'),isPast?(sameDay?'SINAV GÜNÜ':'TARİHİ GEÇTİ'):'GÜN KALDI');
-  const sourceUnit=source[i].nextElementSibling;
-  if(!sourceUnit.dataset.ecOriginal)sourceUnit.dataset.ecOriginal=sourceUnit.textContent;
-  setText(sourceUnit,isPast?(sameDay?'Sınav günü':'Sınav tarihi geçti'):sourceUnit.dataset.ecOriginal);
-  for(const parent of [buttons[i],card]){
-   if(!parent)continue;
-   const clock=parent.querySelector('.ec-live-clock');if(!clock)continue;
-   clock.hidden=isPast;
-   for(const [key,val] of [['h',h],['m',m],['s',s]])setText(clock.querySelector('[data-ec-time="'+key+'"]'),val);
-  }
+  setText(button.querySelector('strong'),days[i]);
+  const isPast=diff<=0,sameDay=new Date(now+3*3600000).toISOString().slice(0,10)===d;
+  setText(button.querySelector('.ec-unit'),isPast?(sameDay?'SINAV GÜNÜ':'TARİHİ GEÇTİ'):'GÜN KALDI');
+  const clock=button.querySelector('.ec-live-clock');
+  if(clock){clock.hidden=isPast;for(const [key,val] of [['h',h],['m',m],['s',s]])setText(clock.querySelector('[data-ec-time="'+key+'"]'),val)}
+  const calendarDays=Math.ceil(diff/86400000);
+  const tip=isPast?(sameDay?'Sınav günü: Belgelerinizi kontrol edin, zamanı planlayın ve sakin kalın.':'Bu sınav tarihi geçti. Sonraki sınav takvimini resmî kaynaktan takip edin.'):calendarDays<=30?'Son 30 gün: deneme analizi, yanlış tekrarları ve süre yönetimine ağırlık verin.':calendarDays<=90?'Yaklaşan dönem: düzenli deneme yapın, eksik konuları küçük hedeflerle tamamlayın.':'Geniş hazırlık dönemi: temel konuları pekiştirin, haftalık soru hedefi belirleyin.';
+  setText(button.closest('.ec-exam-item')?.querySelector('.ec-exam-tip p'),tip);
  });
 }
-function resize(){w=Math.max(1,scene.clientWidth);h=Math.max(1,scene.clientHeight);const d=Math.min(window.devicePixelRatio||1,w<600?1.5:2);for(const c of [back,front]){c.width=Math.round(w*d);c.height=Math.round(h*d);c.getContext('2d').setTransform(d,0,0,d,0,0)}draw()}
+function resize(){if(!bc||!fc)return;w=Math.max(1,scene.clientWidth);h=Math.max(1,scene.clientHeight);const d=Math.min(window.devicePixelRatio||1,w<600?1.5:2);for(const c of [back,front]){c.width=Math.round(w*d);c.height=Math.round(h*d);c.getContext('2d').setTransform(d,0,0,d,0,0)}draw()}
 function rot(p,x,y,z){let[a,b,c]=p;[b,c]=[b*Math.cos(x)-c*Math.sin(x),b*Math.sin(x)+c*Math.cos(x)];[a,c]=[a*Math.cos(y)+c*Math.sin(y),-a*Math.sin(y)+c*Math.cos(y)];return[a*Math.cos(z)-b*Math.sin(z),a*Math.sin(z)+b*Math.cos(z),c]}
 function project(p){const [x,y,z]=rot(p,ax,ay,0),k=850/(850-z);return[w/2+x*k,h/2+y*k,z,k]}
 function ring(r,width,x,y,z,spin,offset,index){
@@ -48,6 +43,7 @@ function ring(r,width,x,y,z,spin,offset,index){
 }
 function face(p){const ctx=p.depth>0?fc:bc;ctx.beginPath();p.pts.forEach((v,i)=>i?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1]));ctx.closePath();const l=p.light;ctx.fillStyle='hsl(40,'+(37+l*22)+'%,'+(28+l*43)+'%)';ctx.fill();ctx.strokeStyle='#f2d49b33';ctx.lineWidth=.3;ctx.stroke()}
 function draw(){
+ if(!bc||!fc)return;
  bc.clearRect(0,0,w,h);fc.clearRect(0,0,w,h);
  const cr=core.offsetWidth/2,r=Math.max(25,Math.min(w*.30,h*.30)),cx=w/2,cy=h/2;
  const glow=bc.createRadialGradient(cx,cy,Math.min(cr*.5,r),cx,cy,Math.max(cr*.5+1,r*1.8));glow.addColorStop(0,'#cfaa5820');glow.addColorStop(1,'#cfaa5800');bc.fillStyle=glow;bc.fillRect(0,0,w,h);
@@ -75,7 +71,7 @@ function draw(){
  // Clear only the front layer over the brand face; its gold rim remains part of the sculpture.
  fc.save();fc.globalCompositeOperation='destination-out';fc.fillStyle='#000';fc.beginPath();fc.arc(cx,cy,cr*.97,0,tau);fc.fill();fc.restore();
 }
-function schedule(){if(!frameId&&visible&&!paused&&!document.hidden)frameId=requestAnimationFrame(frame)}
+function schedule(){if(bc&&fc&&!frameId&&visible&&!paused&&!document.hidden)frameId=requestAnimationFrame(frame)}
 function stop(){if(frameId){cancelAnimationFrame(frameId);frameId=0}last=0}
 function frame(now){frameId=0;const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(visible&&!paused&&!document.hidden){speed+=((fast?2.8:1)-speed)*.05;t+=dt*speed;ax+=(tx-ax)*.055;ay+=(ty-ay)*.055;spread+=((opened?1:0)-spread)*.055;draw();schedule()}}
 tick();resize();

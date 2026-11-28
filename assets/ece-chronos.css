@@ -57,3 +57,13 @@
 #sinav-takvimi .ec-clock-note-original{margin:10px auto}
 #sinav-takvimi .ec-live-clock[hidden]{display:none!important}
 @media(max-width:600px){#sinav-takvimi .ec-live-clock{gap:4px}#sinav-takvimi .ec-live-clock b{font-size:1.05rem}#sinav-takvimi .ec-live-clock small{font-size:.43rem}}
+
+/* One unified exam grid, with the official notices and tips carried over. */
+#ece-chronos .ec-exam-item{min-width:0;display:flex;flex-direction:column;border:1px solid #b4935b77;border-radius:6px;background:linear-gradient(145deg,#1a2c3d,#0a1624);overflow:hidden}
+#ece-chronos .ec-exam-item>button{border:0;border-radius:0;background:transparent;width:100%;flex:1}
+#ece-chronos .ec-exam-item>button[aria-pressed=true]{transform:none;box-shadow:inset 0 0 24px #d4ac5633;background:#c8a25214}
+#ece-chronos .ec-exam-item:has(>button[aria-pressed=true]){border-color:#e7c58d;box-shadow:0 0 20px #d4ac5633}
+#ece-chronos .ec-official{display:block;padding:9px 5px;color:#e8ca90;font-size:.7rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;border-top:1px solid #b4935b33}
+#ece-chronos .ec-exam-tip{margin:0;padding:0 8px 8px;font-size:.67rem;color:#becad3}
+#ece-chronos .ec-exam-tip summary{cursor:pointer;color:#becad3;padding:4px 0}
+#ece-chronos .ec-exam-tip p{margin:5px 0 0;font-size:.68rem;line-height:1.5;color:#d8c6a3}
